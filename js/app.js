@@ -395,7 +395,7 @@
 
   /* ---------- New release (one item, #/release) ----------
      After molo.com: one picture and the name first, then a statement, a picture with its label on one
-     edge and a plain link on the other, a bleed, a swipe row of details, and how to get it. */
+     edge and a plain link on the other, a bleed, a swipe row of concept photos that tells the story, and how to get it. */
   function releaseHTML() {
     const R = D.release;
     const fig = (img, cls) =>
@@ -417,7 +417,7 @@
         ${plate(R.feature.img)}
         <figcaption class="mono r-feature-row">
           <span>${esc(R.feature.label)}</span>
-          <a href="#/release" class="r-link" data-scrollto="r-details">${esc(R.feature.link)}</a>
+          <a href="#/release" class="r-link" data-scrollto="r-story">${esc(R.feature.link)}</a>
         </figcaption>
       </figure>
 
@@ -425,10 +425,10 @@
 
       <div class="c-text">${R.text.map((t) => `<p data-reveal>${esc(t)}</p>`).join("")}</div>
 
-      <section class="r-details" id="r-details" data-reveal>
-        <p class="mono r-details-h">Details</p>
-        <ul class="r-row" tabindex="0" aria-label="Details, swipe to see more">
-          ${R.details.map((d) => `<li>${plate(d)}<p class="mono r-cap">${esc(d.caption)}</p></li>`).join("")}
+      <section class="r-story" id="r-story" data-reveal>
+        <p class="mono r-story-h">${esc(R.story.label)}</p>
+        <ul class="r-row" tabindex="0" aria-label="${esc(R.story.label)}, swipe to see more">
+          ${R.story.items.map((d) => `<li>${plate(d)}<p class="mono r-cap">${esc(d.caption)}</p></li>`).join("")}
         </ul>
       </section>
 

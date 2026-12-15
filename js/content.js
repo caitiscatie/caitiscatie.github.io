@@ -74,20 +74,23 @@ window.IWTB = {
     feature: {
       img: { src: "", alt: "[Item name], the whole piece", ratio: "4/5", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
       label: "[The idea behind it]",
-      link: "See the details"            // scrolls down to the details row
+      link: "See the story"              // scrolls down to the story row
     },
     worn: { src: "", alt: "[Item name], worn in the world", ratio: "3/2", caption: "[Where this was taken]", ph: "field", tone: ["#EADBB8", "#86934A", "#34401D"] },
     text: [
       "[A short paragraph about how the item was made, or the story behind it.]",
       "[Optional second paragraph: materials, who made it with you, what it is for.]"
     ],
-    details: [
-      { src: "", alt: "Front", ratio: "4/5", caption: "[Front]", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
-      { src: "", alt: "Back", ratio: "4/5", caption: "[Back]", ph: "haze", tone: ["#EEECE7", "#CFCABF", "#7E796D"] },
-      { src: "", alt: "Material, close up", ratio: "4/5", caption: "[Material]", ph: "haze", tone: ["#E9E5DC", "#C9C2B2", "#6F6A5E"] },
-      { src: "", alt: "A small detail", ratio: "4/5", caption: "[Detail]", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
-      { src: "", alt: "Worn", ratio: "4/5", caption: "[Worn]", ph: "figure", tone: ["#E4E1DA", "#B9B4A8", "#2A2925"] }
-    ],
+    story: {
+      label: "The story",                // heading above the swipe row
+      items: [
+        { src: "", alt: "[Concept photo one]", ratio: "4/5", caption: "01 [Where it begins]", ph: "haze", tone: ["#EEE6D6", "#C9B98E", "#6F6A5E"] },
+        { src: "", alt: "[Concept photo two]", ratio: "4/5", caption: "02 [Someone appears]", ph: "figure", tone: ["#E4E1DA", "#B9B4A8", "#2A2925"] },
+        { src: "", alt: "[Concept photo three]", ratio: "4/5", caption: "03 [Something changes]", ph: "field", tone: ["#EADBB8", "#86934A", "#34401D"] },
+        { src: "", alt: "[Concept photo four]", ratio: "4/5", caption: "04 [Another version]", ph: "night", tone: ["#D6E4F0", "#3B5266", "#0B1015"] },
+        { src: "", alt: "[Concept photo five]", ratio: "4/5", caption: "05 [Where it ends]", ph: "haze", tone: ["#F0CF9A", "#C38F52", "#5B3D1F"] }
+      ]
+    },
     get: {
       label: "How to get it",
       status: "Coming soon",

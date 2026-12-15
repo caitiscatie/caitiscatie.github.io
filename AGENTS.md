@@ -158,7 +158,7 @@ Every image on the site uses exactly one placement. Adding a new one requires ed
 | `inset-right` | cols 2–6 | cols 8–11 | Portrait images after a statement |
 | `inset-left` | cols 1–5 | cols 2–5 | Answering an inset-right |
 | `pair` | two stacked, second offset to col 2 | cols 2–6 + 8–11, second dropped `--s-9` | Two related images |
-| `row` | swipe row, each card 5 cols (the next peeks in) | swipe row, each card 3 cols | Details of one item (release page only) |
+| `row` | swipe row, each card 5 cols (the next peeks in) | swipe row, each card 3 cols | A sequence of concept photos that tells a story (release page only) |
 - Captions: Index voice, under the image, left-aligned to the image edge.
 
 ### The hero: "IWTB by Cait"
@@ -185,8 +185,8 @@ Simple and quiet, after molo.com and kosbiotic.com: a light warm panel (#DCD6C9,
 - **Home:** Opening → Hero: *IWTB by Cait* → Intro (one statement + "Everything is possible.") → Trips (one full screen, a carousel after mainrose.com: the trip in the middle is sharp, its neighbours blurred and smaller at the sides; ← → buttons with a `01 / 02` counter, swipe, keys, or tap a neighbour. Trip 01 / **BALI** arrives in solid ink, the ink fades and each chapter's key visual shows through its share of the letters, chapter names underneath. The last slide is always the next trip: an outlined **?**, `Destination unknown`, `Coming soon`, empty until it exists) → Colophon. Chapters are not on the home page: they live inside their trip, entered from its slide (tap the trip name for chapter 01, or a chapter name). Each thing appears once.
 - **Chapter:** Hero (bleed KV + title) → Statement (voice) → inset-right → Text → bleed → inset-left → Product (optional) → Credits → Next chapter.
 - **Release** (`#/release`, data in `D.release`, after molo.com): Hero (bleed KV + item name, mono kicker) → Statement (voice)
-  → inset-right image with its label on the left edge and a plain link on the right ("See the details") → bleed (worn, in the world)
-  → Text → Details (`row`) → How to get it (status in Display `--t-h2`, a note, an optional link) → Credits → Back to the book.
+  → inset-right image with its label on the left edge and a plain link on the right ("See the story") → bleed (worn, in the world)
+  → Text → The story (`row` of concept photos, numbered captions) → How to get it (status in Display `--t-h2`, a note, an optional link) → Credits → Back to the book.
   Header label: `New / <item name>`. Reached from the colophon (a "New" column) and by direct link. No cart, prices grid or forms.
 - **About:** Single spread — Name (giant) + author metadata & Back link paired with Portrait (`inset-right`), closed by the Colophon.
 
