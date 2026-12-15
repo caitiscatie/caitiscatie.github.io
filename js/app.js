@@ -393,6 +393,62 @@
       </section>`;
   }
 
+  /* ---------- New release (one item, #/release) ----------
+     After molo.com: one picture and the name first, then a statement, a picture with its label on one
+     edge and a plain link on the other, a bleed, a swipe row of details, and how to get it. */
+  function releaseHTML() {
+    const R = D.release;
+    const fig = (img, cls) =>
+      `<figure class="f ${cls}" data-reveal>${plate(img)}${img.caption ? `<figcaption class="mono">${esc(img.caption)}</figcaption>` : ""}</figure>`;
+    const href = safeHref(R.get.href);
+    const ext = href.startsWith("https:") ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return `
+      <section class="c-hero">
+        <div class="c-kv">${plate(R.kv, "kv")}</div>
+        <div class="c-hero-text">
+          <p class="mono">${esc(R.kicker)}</p>
+          <h1 class="c-title r-title">${esc(R.name)}</h1>
+        </div>
+      </section>
+
+      <p class="c-statement" data-reveal>${esc(R.statement)}</p>
+
+      <figure class="f f-inset-r r-feature" data-reveal>
+        ${plate(R.feature.img)}
+        <figcaption class="mono r-feature-row">
+          <span>${esc(R.feature.label)}</span>
+          <a href="#/release" class="r-link" data-scrollto="r-details">${esc(R.feature.link)}</a>
+        </figcaption>
+      </figure>
+
+      ${R.worn ? fig(R.worn, "f-bleed") : ""}
+
+      <div class="c-text">${R.text.map((t) => `<p data-reveal>${esc(t)}</p>`).join("")}</div>
+
+      <section class="r-details" id="r-details" data-reveal>
+        <p class="mono r-details-h">Details</p>
+        <ul class="r-row" tabindex="0" aria-label="Details, swipe to see more">
+          ${R.details.map((d) => `<li>${plate(d)}<p class="mono r-cap">${esc(d.caption)}</p></li>`).join("")}
+        </ul>
+      </section>
+
+      <section class="r-get" data-reveal>
+        <p class="mono">${esc(R.get.label)}</p>
+        <p class="r-status">${esc(R.get.status)}</p>
+        <p class="r-note">${esc(R.get.note)}</p>
+        ${href && R.get.text ? `<a class="mono r-link" href="${esc(href)}"${ext}>${esc(R.get.text)}</a>` : ""}
+      </section>
+
+      <section class="credits" data-reveal>
+        <p class="mono">Credits</p>
+        <dl>${R.credits.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      </section>
+
+      <nav class="c-next">
+        <a href="#/" class="mono back-link" data-back>Back to the book</a>
+      </nav>`;
+  }
+
   /* ---------- Colophon (footer, every page) ----------
      Simple and quiet, after molo.com / kosbiotic.com: one statement, a few columns of small mono links
      under underlined headings, then IWTB set across the full width and the fine print. */
@@ -411,6 +467,7 @@
         <p class="col-statement">${esc(P.title)}.<br>${esc(P.footer || "")}</p>
         <div class="col-cols">
           ${col("Index", trips)}
+          ${D.release ? col(D.release.label, li(`<a href="#/release" data-about>${esc(D.release.name)}</a>`)) : ""}
           ${col("About", li(`<a href="#/about" data-about>About ${esc(A.name)}</a>`))}
           ${col("Follow", social.map((c) => li(contactHTML(c))).join(""))}
           ${email ? col("Contact", li(contactHTML(email))) : ""}
@@ -597,6 +654,7 @@
 
   function parse() {
     if (/^#\/about\/?$/.test(location.hash)) return { about: true };
+    if (D.release && /^#\/release\/?$/.test(location.hash)) return { release: true };
     const m = location.hash.match(/^#\/([\w-]+)\/([\w-]+)/);
     if (!m) return null;
     const t = D.trips.find((x) => x.id === m[1]);
@@ -657,6 +715,16 @@
         document.title = `About: ${D.project.title}`;
         scrollTo(0, 0);
         observeReveals(chapterEl);
+      } else if (r.release) {
+        chapterEl.innerHTML = releaseHTML();
+        applyVars(chapterEl);
+        homeEl.hidden = true;
+        chapterEl.hidden = false;
+        setTheme("release");
+        setLabel(`${D.release.label} / ${D.release.name}`, true);
+        document.title = `${D.release.name}: ${D.project.title}`;
+        scrollTo(0, 0);
+        observeReveals(chapterEl);
       } else {
         chapterEl.innerHTML = chapterHTML(r.trip, r.chapter, r.idx);
         applyVars(chapterEl);
@@ -689,8 +757,16 @@
       if (p) name((sourcePlate = p));
       return;
     }
-    if (e.target.closest("[data-about]")) {
-      if (location.hash === "#/about") return e.preventDefault();
+    const to = e.target.closest("[data-scrollto]");
+    if (to) {
+      e.preventDefault();
+      const t = document.getElementById(to.dataset.scrollto);
+      if (t) t.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      return;
+    }
+    const page = e.target.closest("[data-about]");
+    if (page) {
+      if (location.hash === page.getAttribute("href")) return e.preventDefault();
       if (!homeEl.hidden) homeScroll = scrollY;
       enteredFromHome = true;
       sourcePlate = null;

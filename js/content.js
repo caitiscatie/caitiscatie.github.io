@@ -62,6 +62,46 @@ window.IWTB = {
     ]
   },
 
+  /* New release: one page for one item, at #/release (after molo.com: the pictures sell it).
+     Everything in [brackets] is a placeholder. Empty src = a placeholder plate.
+     get.href: only "mailto:..." or "https://..." become a link; empty shows "Coming soon" with no link. */
+  release: {
+    label: "New",                       // header and footer label
+    name: "[Item name]",
+    kicker: "New release / [Season, year]",
+    kv: { src: "", alt: "[Item name], key visual", ratio: "4/5", ph: "figure", tone: ["#E4E1DA", "#B9B4A8", "#2A2925"] },
+    statement: "[Two or three lines about the item, in your voice: where it came from, and what it feels like to hold it.]",
+    feature: {
+      img: { src: "", alt: "[Item name], the whole piece", ratio: "4/5", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
+      label: "[The idea behind it]",
+      link: "See the details"            // scrolls down to the details row
+    },
+    worn: { src: "", alt: "[Item name], worn in the world", ratio: "3/2", caption: "[Where this was taken]", ph: "field", tone: ["#EADBB8", "#86934A", "#34401D"] },
+    text: [
+      "[A short paragraph about how the item was made, or the story behind it.]",
+      "[Optional second paragraph: materials, who made it with you, what it is for.]"
+    ],
+    details: [
+      { src: "", alt: "Front", ratio: "4/5", caption: "[Front]", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
+      { src: "", alt: "Back", ratio: "4/5", caption: "[Back]", ph: "haze", tone: ["#EEECE7", "#CFCABF", "#7E796D"] },
+      { src: "", alt: "Material, close up", ratio: "4/5", caption: "[Material]", ph: "haze", tone: ["#E9E5DC", "#C9C2B2", "#6F6A5E"] },
+      { src: "", alt: "A small detail", ratio: "4/5", caption: "[Detail]", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
+      { src: "", alt: "Worn", ratio: "4/5", caption: "[Worn]", ph: "figure", tone: ["#E4E1DA", "#B9B4A8", "#2A2925"] }
+    ],
+    get: {
+      label: "How to get it",
+      status: "Coming soon",
+      note: "[Release date, where it will be available, and the price.]",
+      text: "",                          // link text, e.g. "Shop now"
+      href: ""                           // e.g. "https://your-shop.com/item"
+    },
+    credits: [
+      ["Design", "[Name]"],
+      ["Photography", "[Name]"],
+      ["Made in", "[Place]"]
+    ]
+  },
+
   trips: [
     {
       id: "bali",

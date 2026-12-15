@@ -116,6 +116,7 @@ Line-heights: display `.9`, voice `1.12`, body `1.55`, index `1.4`. Measure: bod
 | `street` | #15181A | #D9DEE1 | #9FB0BB | Cool, quick, night |
 | `imagination` | #E9E4F0 | #1A1622 | #E0337A | Dreamlike, hand-drawn |
 | `about` | #0F0F0E | #ECE8DF | #C9B98E | Colophon, the author's page |
+| `release` | #F3F1EC | #161614 | #8A9A55 | The new item page: near-white, so the object reads like a product plate |
 
 The footer is one fixed panel on every page: paper `#DCD6C9`, ink `#161614` (§4).
 
@@ -157,6 +158,7 @@ Every image on the site uses exactly one placement. Adding a new one requires ed
 | `inset-right` | cols 2–6 | cols 8–11 | Portrait images after a statement |
 | `inset-left` | cols 1–5 | cols 2–5 | Answering an inset-right |
 | `pair` | two stacked, second offset to col 2 | cols 2–6 + 8–11, second dropped `--s-9` | Two related images |
+| `row` | swipe row, each card 5 cols (the next peeks in) | swipe row, each card 3 cols | Details of one item (release page only) |
 - Captions: Index voice, under the image, left-aligned to the image edge.
 
 ### The hero: "IWTB by Cait"
@@ -182,6 +184,10 @@ Simple and quiet, after molo.com and kosbiotic.com: a light warm panel (#DCD6C9,
 ### Page anatomy
 - **Home:** Opening → Hero: *IWTB by Cait* → Intro (one statement + "Everything is possible.") → Trips (one full screen, a carousel after mainrose.com: the trip in the middle is sharp, its neighbours blurred and smaller at the sides; ← → buttons with a `01 / 02` counter, swipe, keys, or tap a neighbour. Trip 01 / **BALI** arrives in solid ink, the ink fades and each chapter's key visual shows through its share of the letters, chapter names underneath. The last slide is always the next trip: an outlined **?**, `Destination unknown`, `Coming soon`, empty until it exists) → Colophon. Chapters are not on the home page: they live inside their trip, entered from its slide (tap the trip name for chapter 01, or a chapter name). Each thing appears once.
 - **Chapter:** Hero (bleed KV + title) → Statement (voice) → inset-right → Text → bleed → inset-left → Product (optional) → Credits → Next chapter.
+- **Release** (`#/release`, data in `D.release`, after molo.com): Hero (bleed KV + item name, mono kicker) → Statement (voice)
+  → inset-right image with its label on the left edge and a plain link on the right ("See the details") → bleed (worn, in the world)
+  → Text → Details (`row`) → How to get it (status in Display `--t-h2`, a note, an optional link) → Credits → Back to the book.
+  Header label: `New / <item name>`. Reached from the colophon (a "New" column) and by direct link. No cart, prices grid or forms.
 - **About:** Single spread — Name (giant) + author metadata & Back link paired with Portrait (`inset-right`), closed by the Colophon.
 
 ---
@@ -213,7 +219,7 @@ Rules:
 - Trips carousel: native scroll + snap (swipe, trackpad), ← → buttons with a `01 / 02` counter, arrow keys, or tap the
   blurred neighbour. The last slide is always the next, empty trip.
 - No modals, no menus, no popups, no cookie banners (we don't use cookies).
-- Every route is a URL (`#/`, `#/bali/rice-fields`, `#/about`) and works when opened directly.
+- Every route is a URL (`#/`, `#/bali/rice-fields`, `#/about`, `#/release`) and works when opened directly.
 
 ---
 
