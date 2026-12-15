@@ -249,6 +249,8 @@ Rules:
   - Every value rendered into HTML goes through `esc()`. URLs go through `safeSrc()` / `safeHref()` allow-lists.
   - Any new third-party origin (analytics, video, fonts) must be added to the CSP explicitly, with a reason in the PR.
   - No forms, no server code, no secrets. External links: `rel="noopener noreferrer"`.
+- **Cache:** Pages caches files for ~10 minutes, so phones keep showing old copy. Bump the `?v=` number on the CSS/JS links in
+  `index.html` with every push that changes them.
 - Files: `index.html` (shell) · `css/style.css` (tokens first, then components in page order) · `js/content.js` (data) · `js/app.js` (render, route, behaviours).
 - CSS: tokens only (§2). No ID selectors for styling. No `!important` except the reduced-motion block.
 - Performance: first screen LCP < 2.5s on 4G; lazy-load everything below the first screen; total JS < 30 KB.
