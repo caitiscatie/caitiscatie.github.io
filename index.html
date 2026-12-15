@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Security policy as a meta tag: GitHub Pages can't send custom headers. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>I Want to Believe</title>
+  <meta name="description" content="I Want to Believe: an ongoing creative project on travel, imagination and the unknown. Trip 01: Bali.">
+  <meta name="theme-color" content="#ECE8DF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="rice">
+
+  <!-- Opening sequence (first visit per session) -->
+  <div id="opening" aria-hidden="true">
+    <div class="opening-words">
+      <span>I</span><span>Want</span><span>to</span><span><em>Believe</em></span>
+    </div>
+    <div class="opening-meta">Trip 01 / Bali</div>
+    <button class="opening-skip" type="button">Skip</button>
+  </div>
+
+  <header id="bar">
+    <a class="bar-left" href="#/" data-back>IWTB</a>
+    <span class="bar-mid" id="bar-right">Trip 01 / Bali</span>
+    <a class="bar-about" href="#/about" data-about>About</a>
+  </header>
+
+  <main>
+    <div id="home"></div>
+    <article id="chapter" hidden></article>
+  </main>
+
+  <footer id="colophon" class="colophon"></footer>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
