@@ -82,7 +82,15 @@
         <p class="intro-close" data-reveal><em>${esc(P.closing)}</em></p>
       </section>
 
-      <section class="trip-title" id="trips" data-theme="rice" data-trip-title aria-label="Trips">
+      ${tripsHTML("trips")}`;
+  }
+
+
+  /* Trips carousel (home, and under the cover of the release page). id only on home: the page scrolls to it. */
+  function tripsHTML(id) {
+    const P = D.project;
+    return `
+      <section class="trip-title"${id ? ` id="${id}"` : ""} data-theme="rice" data-trip-title aria-label="Trips">
         <ol class="tt-track" data-tt-track tabindex="0" aria-label="Trips: swipe or use the arrows">
           ${D.trips.map((t) => `
           <li class="tt-slide" data-slide aria-label="Trip ${esc(t.number)}: ${esc(t.title)}">
@@ -397,12 +405,10 @@
   }
 
   /* ---------- New release (one item, #/release) ----------
-     After molo.com: one picture and the name first, then a statement, a picture with its label on one
-     edge and a plain link on the other, a bleed, a swipe row of concept photos that tells the story, and how to get it. */
+     After molo.com: one picture and the name first, then the trips (BALI) so the book is one tap away,
+     Cait's line, two photos side by side edge to edge, a swipe row of concept photos, and how to get it. */
   function releaseHTML() {
     const R = D.release;
-    const fig = (img, cls) =>
-      `<figure class="f ${cls}" data-reveal>${plate(img)}${img.caption ? `<figcaption class="mono">${esc(img.caption)}</figcaption>` : ""}</figure>`;
     const href = safeHref(R.get.href);
     const ext = href.startsWith("https:") ? ' target="_blank" rel="noopener noreferrer"' : "";
     return `
@@ -414,19 +420,11 @@
         </div>
       </section>
 
-      <p class="c-statement" data-reveal>${esc(R.statement)}</p>
+      ${tripsHTML("")}
 
-      <figure class="f f-inset-r r-feature" data-reveal>
-        ${plate(R.feature.img)}
-        <figcaption class="mono r-feature-row">
-          <span>${esc(R.feature.label)}</span>
-          <a href="#/release" class="r-link" data-scrollto="r-story">${esc(R.feature.link)}</a>
-        </figcaption>
-      </figure>
+      <p class="c-statement r-statement" data-reveal>${esc(R.statement)}</p>
 
-      ${R.worn ? fig(R.worn, "f-bleed") : ""}
-
-      <div class="c-text">${R.text.map((t) => `<p data-reveal>${esc(t)}</p>`).join("")}</div>
+      ${R.pair && R.pair.length ? `<div class="f f-pair-bleed" data-reveal>${R.pair.map((img) => plate(img)).join("")}</div>` : ""}
 
       <section class="r-story" id="r-story" data-reveal>
         <p class="mono r-story-h">${esc(R.story.label)}</p>
@@ -723,6 +721,8 @@
         applyVars(chapterEl);
         homeEl.hidden = true;
         chapterEl.hidden = false;
+        observeTripTitles(chapterEl);
+        initTripCarousel(chapterEl);
         setTheme("release");
         setLabel(`${D.release.label} / ${D.release.name}`, true);
         document.title = `${D.release.name}: ${D.project.title}`;

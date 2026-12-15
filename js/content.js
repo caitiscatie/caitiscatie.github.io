@@ -72,15 +72,10 @@ window.IWTB = {
     kicker: "New release / T-Shirt (White)",
     kv: { src: "images/release/kv-01.webp", focus: "34% 50%", alt: "A young man in a black head wrap and a white printed T-shirt smiles down at the camera from tall rice grass, under a deep blue sky with banana leaves and a palm at the edges", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
     statement: "Look up at the sky, and there is a world you don't know yet.",
-    feature: {
-      img: { src: "", alt: "Keep Looking Up. T-Shirt (White), the whole piece", ratio: "4/5", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
-      label: "[The idea behind it]",
-      link: "See the story"              // scrolls down to the story row
-    },
-    worn: { src: "", alt: "[Item name], worn in the world", ratio: "3/2", caption: "[Where this was taken]", ph: "field", tone: ["#EADBB8", "#86934A", "#34401D"] },
-    text: [
-      "[A short paragraph about how the item was made, or the story behind it.]",
-      "[Optional second paragraph: materials, who made it with you, what it is for.]"
+    // Two photos side by side, edge to edge (stacked on a phone), after the statement.
+    pair: [
+      { src: "", alt: "[Keep Looking Up series, photo one]", ratio: "4/5", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
+      { src: "", alt: "[Keep Looking Up series, photo two]", ratio: "4/5", ph: "field", tone: ["#B9D3EA", "#7FA35A", "#2F3A1A"] }
     ],
     story: {
       label: "The story",                // heading above the swipe row
