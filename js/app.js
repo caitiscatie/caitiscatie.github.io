@@ -144,7 +144,7 @@
     <clipPath id="clip-${id}"><polygon points="${pts}"/></clipPath>
     <g class="eye" clip-path="url(#clip-${id})">
       <g data-pupil data-cx="${cx}" data-cy="${cy}">
-        <image href="images/${href}" x="${(cx - 17).toFixed(1)}" y="${(cy - 17).toFixed(1)}" width="34" height="34"/>
+        <image href="images/${href}" x="${(cx - 24).toFixed(1)}" y="${(cy - 24).toFixed(1)}" width="48" height="48"/>
       </g>
     </g>`;
   const STAR_4 = "M0 -28 C1.6 -7.2 4 -3 21 0 C4 3 1.6 7.2 0 28 C-1.6 7.2 -4 3 -21 0 C-4 -3 -1.6 -7.2 0 -28 Z";
@@ -188,14 +188,14 @@
       </g>
       <g class="head" data-head>
         <image class="girl-base" href="images/hero-girl-base.webp" x="0" y="0" width="864" height="1152"/>
-        ${EYE("el", 463.0, 338.2, "430,346.5 435,341.2 440.5,336.2 446.5,332.2 453,329.8 460.5,329.2 468,330.2 474.5,333.2 480.5,337.8 486,342.8 488.8,345.6 483,347.2 476,348.6 466,349.8 456,349.8 446,349.2 436.5,348", "hero-iris-l.webp")}
-        ${EYE("er", 581.4, 328.2, "558.5,338.8 562,332.5 567,326 572.5,321.5 578.5,319 584.5,318.8 590.5,320.2 596,324.2 599.8,329.5 596,334.8 590,338.5 582.5,339.8 574,339.8 565.5,339.5", "hero-iris-r.webp")}
-        <image class="eye-rim" href="images/hero-girl-lashes.webp" x="410" y="298" width="206" height="66"/>
-        <image class="lid" href="images/hero-girl-blink.webp" x="410" y="298" width="206" height="66"/>
-        <ellipse class="blush" data-blush cx="436" cy="394" rx="54" ry="36" transform="rotate(-8 436 394)" fill="url(#blush-wash)"/>
-        <ellipse class="blush" data-blush cx="604" cy="376" rx="25" ry="30" transform="rotate(6 604 376)" fill="url(#blush-wash)"/>
-        <ellipse class="mouth" data-mouth cx="545" cy="459" rx="22" ry="1.5" transform="rotate(-4 545 459)" fill="url(#mouth-part)"/>
-        <circle class="face-light" data-face-light cx="545" cy="285" r="220" fill="url(#face-sheen)"/>
+        ${EYE("el", 433.0, 395.5, "392,400.5 396,393.5 402,387.5 409.5,382.5 418,379 428,377.5 438,378 446.5,380 454.5,384.5 460,391.5 463.5,398.5 461.5,406.5 456,413 447,416.8 436,418.2 424,418 412.5,415.8 402.5,411.5 395.5,405.8", "hero-iris-l.webp")}
+        ${EYE("er", 574.4, 384.0, "548.5,392.5 551.5,384 556.5,375.5 563,368.5 571,364.5 579.5,364 587.5,366.8 594,372.5 598.5,380.5 599.5,388.5 597,396.5 591.5,402 583,405.2 573,406 563,405 554,401.2 549.5,396.5", "hero-iris-r.webp")}
+        <image class="eye-rim" href="images/hero-girl-lashes.webp" x="368" y="342" width="248" height="88"/>
+        <image class="lid" href="images/hero-girl-blink.webp" x="368" y="342" width="248" height="88"/>
+        <ellipse class="blush" data-blush cx="420" cy="442" rx="54" ry="34" transform="rotate(-6 420 442)" fill="url(#blush-wash)"/>
+        <ellipse class="blush" data-blush cx="592" cy="422" rx="24" ry="28" transform="rotate(6 592 422)" fill="url(#blush-wash)"/>
+        <ellipse class="mouth" data-mouth cx="522" cy="518" rx="22" ry="1.5" transform="rotate(-7 522 518)" fill="url(#mouth-part)"/>
+        <circle class="face-light" data-face-light cx="530" cy="310" r="230" fill="url(#face-sheen)"/>
       </g>
       <g class="orb" data-orb transform="translate(744 24)">
         <path class="constellation-thread" data-thread d="M-74 -42 Q-12 -18 0 0 Q34 22 64 40"/>
@@ -261,23 +261,23 @@
       if (motes[0]) { motes[0].setAttribute("cx", (38 + 10 * Math.cos(tSec * 0.9)).toFixed(1)); motes[0].setAttribute("cy", (-38 + 8 * Math.sin(tSec * 0.8)).toFixed(1)); }
       if (motes[1]) { motes[1].setAttribute("cx", (-28 + 8 * Math.sin(tSec * 0.75)).toFixed(1)); motes[1].setAttribute("cy", (-16 + 7 * Math.cos(tSec * 0.95)).toFixed(1)); }
 
-      // Her painted irises rest naturally looking up-right toward ~(735, 30); deflect smoothly around that gaze anchor.
-      const oxBase = clamp(((x - 735) / 220) * 5.6, -6.2, 4.2);
-      const oy = clamp(((y - 30) / 115) * 3.0, -2.5, 3.4);
+      // Her 2D animated irises rest naturally looking up-right toward ~(735, 30); deflect smoothly around that gaze anchor.
+      const oxBase = clamp(((x - 735) / 210) * 7.2, -8.2, 5.2);
+      const oy = clamp(((y - 30) / 110) * 3.8, -3.2, 4.4);
       pupils.forEach((p, i) => {
-        const ox = i === 1 ? oxBase * 0.86 : oxBase;
+        const ox = i === 1 ? oxBase * 0.78 : oxBase;
         p.setAttribute("transform", `translate(${ox.toFixed(2)} ${oy.toFixed(2)})`);
       });
-      head.setAttribute("transform", `rotate(${clamp((x - 695) * 0.011, -2.5, 2.5).toFixed(2)} 450 960)`);
-      const near = clamp(1 - (Math.hypot(x - 535, y - 340) - 240) / 220, 0, 1);
-      mouth.setAttribute("ry", (1.4 + near * 2.1).toFixed(2));
+      head.setAttribute("transform", `rotate(${clamp((x - 695) * 0.012, -2.6, 2.6).toFixed(2)} 435 960)`);
+      const near = clamp(1 - (Math.hypot(x - 515, y - 385) - 250) / 230, 0, 1);
+      mouth.setAttribute("ry", (1.4 + near * 2.2).toFixed(2));
       mouth.setAttribute("rx", (21 + near * 3.2).toFixed(2));
-      mouth.setAttribute("opacity", (0.1 + near * 0.42).toFixed(2));
-      blush.forEach((b) => b.setAttribute("opacity", (0.1 + near * 0.36).toFixed(2)));
+      mouth.setAttribute("opacity", (0.08 + near * 0.36).toFixed(2));
+      blush.forEach((b) => b.setAttribute("opacity", (0.08 + near * 0.34).toFixed(2)));
       if (faceLight) {
-        faceLight.setAttribute("cx", (535 + clamp((x - 680) * 0.42, -130, 130)).toFixed(1));
-        faceLight.setAttribute("cy", (275 + clamp((y - 25) * 0.35, -55, 85)).toFixed(1));
-        faceLight.setAttribute("opacity", (0.24 + near * 0.42).toFixed(2));
+        faceLight.setAttribute("cx", (520 + clamp((x - 680) * 0.42, -130, 130)).toFixed(1));
+        faceLight.setAttribute("cy", (305 + clamp((y - 25) * 0.35, -55, 85)).toFixed(1));
+        faceLight.setAttribute("opacity", (0.22 + near * 0.4).toFixed(2));
       }
     }
     function frame(now) {
