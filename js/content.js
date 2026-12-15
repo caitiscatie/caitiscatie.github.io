@@ -71,7 +71,7 @@ window.IWTB = {
     name: "Keep Looking Up.",            // big title on the cover; header shows "New / <name>"
     kicker: "New release / T-Shirt (White)",
     kv: { src: "images/release/kv-01.webp", focus: "34% 50%", alt: "A young man in a black head wrap and a white printed T-shirt smiles down at the camera from tall rice grass, under a deep blue sky with banana leaves and a palm at the edges", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
-    statement: "[Two or three lines about the item, in your voice: where it came from, and what it feels like to hold it.]",
+    statement: "Look up at the sky, and there is a world you don't know yet.",
     feature: {
       img: { src: "", alt: "Keep Looking Up. T-Shirt (White), the whole piece", ratio: "4/5", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
       label: "[The idea behind it]",
