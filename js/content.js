@@ -68,12 +68,12 @@ window.IWTB = {
      get.href: only "mailto:..." or "https://..." become a link; empty shows "Coming soon" with no link. */
   release: {
     label: "New",                       // header and footer label
-    name: "[Item name]",
-    kicker: "New release / [Season, year]",
+    name: "Keep Looking Up.",            // big title on the cover; header shows "New / <name>"
+    kicker: "New release / T-Shirt (White)",
     kv: { src: "images/release/kv-01.webp", focus: "34% 50%", alt: "A young man in a black head wrap and a white printed T-shirt smiles down at the camera from tall rice grass, under a deep blue sky with banana leaves and a palm at the edges", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
     statement: "[Two or three lines about the item, in your voice: where it came from, and what it feels like to hold it.]",
     feature: {
-      img: { src: "", alt: "[Item name], the whole piece", ratio: "4/5", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
+      img: { src: "", alt: "Keep Looking Up. T-Shirt (White), the whole piece", ratio: "4/5", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
       label: "[The idea behind it]",
       link: "See the story"              // scrolls down to the story row
     },
@@ -95,7 +95,7 @@ window.IWTB = {
     get: {
       label: "How to get it",
       status: "Coming soon",
-      note: "[Release date, where it will be available, and the price.]",
+      note: "KEEP LOOKING UP. T-Shirt (White), ¥8,800 JPY. [Release date and where it will be available.]",
       text: "",                          // link text, e.g. "Shop now"
       href: ""                           // e.g. "https://your-shop.com/item"
     },
