@@ -77,7 +77,7 @@ window.IWTB = {
       {
         id: "keep-looking-up",
         theme: "release",
-        kicker: "Inari / T-Shirt (White)",
+        kicker: "Inari / Rice Fields",
         name: "Keep Looking Up.",
         kv: { src: "images/release/kv-01.webp", focus: "34% 50%", alt: "A young man in a black head wrap and a white printed T-shirt smiles down at the camera from tall rice grass, under a deep blue sky with banana leaves and a palm at the edges", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
         trips: true,
@@ -157,6 +157,7 @@ window.IWTB = {
           number: "01",
           title: "Rice Fields",
           theme: "rice",
+          with: "Inari",                 // small label on the chapter cover: "... / with Inari"
           // Hero "version": the same person, as this chapter's version of herself.
           // cutout.src: a transparent PNG/WebP (background removed, trimmed, ~2:3). Empty = placeholder silhouette.
           version: {
@@ -198,7 +199,7 @@ window.IWTB = {
               ["Creative direction", "[Name]"],
               ["Photography", "[Name]"],
               ["Concept", "[Name]"],
-              ["Client", "[Brand name]"],
+              ["Client", "Inari"],
               ["Location", "Bali, Indonesia"]
             ]
           }

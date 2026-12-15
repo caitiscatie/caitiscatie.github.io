@@ -338,7 +338,7 @@
       <section class="c-hero">
         <div class="c-kv" id="c-kv">${plate(p.kv, "kv")}</div>
         <div class="c-hero-text">
-          <p class="mono">Trip ${esc(trip.number)} ${esc(trip.title)} / Chapter ${esc(c.number)}</p>
+          <p class="mono">Trip ${esc(trip.number)} ${esc(trip.title)} / Chapter ${esc(c.number)}${c.with ? ` / with ${esc(c.with)}` : ""}</p>
           <h1 class="c-title">${esc(c.title)}</h1>
         </div>
       </section>
