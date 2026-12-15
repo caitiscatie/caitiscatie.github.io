@@ -48,9 +48,10 @@
     const src = safeSrc(img.src);
     const t = img.tone || ["#ddd", "#999", "#333"];
     const body = src
-      ? `<img src="${esc(src)}" alt="${esc(img.alt)}" loading="lazy" decoding="async">`
+      ? `<img src="${esc(src)}" alt="${esc(img.alt)}" ${/\bkv\b/.test(extra) ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
       : `<div class="ph ph-${esc(img.ph || "haze")}" role="img" aria-label="${esc(img.alt)}"></div><span class="ph-tag">${esc(img.alt)}</span>`;
-    return `<div class="plate ${extra}" data-ratio="${esc(img.ratio || "4/5")}" data-a="${esc(t[0])}" data-b="${esc(t[1])}" data-c="${esc(t[2])}">${body}${doodle(img.doodle)}</div>`;
+    const focus = /^\d{1,3}% \d{1,3}%$/.test(img.focus || "") ? ` data-focus="${esc(img.focus)}"` : "";
+    return `<div class="plate ${extra}"${focus} data-ratio="${esc(img.ratio || "4/5")}" data-a="${esc(t[0])}" data-b="${esc(t[1])}" data-c="${esc(t[2])}">${body}${doodle(img.doodle)}</div>`;
   }
 
   const COLOR = /^#[0-9a-fA-F]{3,8}$/;
@@ -60,6 +61,8 @@
       const d = el.dataset;
       if (RATIO.test(d.ratio)) el.style.aspectRatio = d.ratio;
       ["a", "b", "c"].forEach((k) => COLOR.test(d[k] || "") && el.style.setProperty("--" + k, d[k]));
+      const im = d.focus && $("img", el);
+      if (im) im.style.objectPosition = d.focus; // which part of the photo stays in view when it is cropped
     });
     $$("[data-w]", root).forEach((el) => {
       const w = parseFloat(el.dataset.w), y = parseFloat(el.dataset.y);

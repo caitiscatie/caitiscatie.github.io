@@ -10,6 +10,7 @@
     alt     short description (also shown as the label on placeholders)
     ratio   aspect ratio, e.g. "4/5", "3/2", "9/16"
     caption short editorial caption shown under the image
+    focus   optional, which part of the photo stays in view when the screen crops it, e.g. "34% 50%" (left/right, up/down)
     ph      placeholder style when there is no src:
             field | haze | figure | street | night | sketch
     tone    three colours for the placeholder [sky/light, mid, dark]
@@ -69,7 +70,7 @@ window.IWTB = {
     label: "New",                       // header and footer label
     name: "[Item name]",
     kicker: "New release / [Season, year]",
-    kv: { src: "", alt: "[Item name], key visual", ratio: "4/5", ph: "figure", tone: ["#E4E1DA", "#B9B4A8", "#2A2925"] },
+    kv: { src: "images/release/kv-01.webp", focus: "34% 50%", alt: "A young man in a black head wrap and a white printed T-shirt smiles down at the camera from tall rice grass, under a deep blue sky with banana leaves and a palm at the edges", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
     statement: "[Two or three lines about the item, in your voice: where it came from, and what it feels like to hold it.]",
     feature: {
       img: { src: "", alt: "[Item name], the whole piece", ratio: "4/5", ph: "haze", tone: ["#EEECE7", "#D6D2C8", "#8E897C"] },
