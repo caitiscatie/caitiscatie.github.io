@@ -17,12 +17,14 @@ but the work always leads.
 ### What we take from Cait's references
 Take the qualities only. Never copy their code, images, copy or signature effects.
 
-- **The first screen is one cinematic image, full bleed.** No intro text block, no buttons: the picture is the welcome. *(molo.com)*
+- **The first screen is one picture and one title.** No intro text block, no buttons: the picture is the welcome. *(molo.com)*
 - **UI text is typewriter mono.** Labels, counters and captions are small mono caps, like notes typed on a contact sheet. *(molo.com)*
 - **Film texture and haze.** A soft grain over everything and hazy light make the pictures feel like film, not digital. *(mainrose.com)*
 - **A world with characters.** The site should feel inhabited: figures, creatures and alternative selves, not just scenery. *(mainrose.com)*
-- **A wide-spaced wordmark.** Names and the wordmark use thin, widely tracked capitals. *(mainrose.com, ceciliebahnsen.com)*
-- **The interface nearly disappears.** Header and controls sit quietly on top of the image (white, small, no backgrounds). *(kosbiotic.com)*
+- **One thing in focus, the rest blurred at the sides.** The trips sit in a row: the one you're on is sharp, its neighbours soft. *(mainrose.com)*
+- **A bold, tight wordmark.** IWTB and the big titles are heavy and tightly set, the name across the full width at the end. *(kosbiotic.com)*
+- **The interface nearly disappears.** Header and controls sit quietly on top of the image (small, no backgrounds). *(kosbiotic.com)*
+- **A plain, quiet footer.** One statement, a few columns of small links, the name large. *(molo.com, kosbiotic.com)*
 - **Images sit off the grid.** Pictures are pushed left or right with empty space around them, not lined up in rows. *(ceciliebahnsen.com)*
 - **Small labels, lots of air.** A short label under an image, then space. Silence is part of the layout. *(ceciliebahnsen.com)*
 
@@ -71,8 +73,8 @@ full-bleed image → text with air → off-grid image → pause. Never two dense
 **P3: One system, many moods.** Chapters differ only through **tokens** (palette, title voice, image rhythm),
 never through one-off CSS. If a chapter needs a new look, add a token or variant here, then use it.
 
-**P4: Motion has a reason.** Only the four motions in §5 exist. Each one supports a book action: open, turn,
-reveal, respond. Nothing moves just to show that it can.
+**P4: Motion has a reason.** Only the motions in §5 exist. Each one supports a book action: open, turn, reveal.
+Nothing moves just to show that it can, and nothing reacts to the pointer.
 
 **P5: Three voices, fixed jobs.** Display, Voice and Index (§3). A voice never does another's job.
 
@@ -99,9 +101,9 @@ except 0, 1px hairlines and 100%. If you need a value that isn't here, you are p
 | `--t-small` | 14px | Secondary body (notes, credits values) |
 | `--t-body` | 16px | Body text |
 | `--t-lead` | clamp(24px, 6.4vw, 40px) | Voice: statements, intro lead, contact |
-| `--t-h2` | clamp(40px, 12vw, 96px) | Display: next-chapter, name in "Behind the book" |
+| `--t-h2` | clamp(40px, 12vw, 96px) | Display: next-chapter link |
 | `--t-h1` | clamp(52px, 16vw, 144px) | Display: chapter titles, hero |
-| `--t-giant` | clamp(96px, 36vw, 360px) | Display: one per page max (About name) |
+| `--t-giant` | clamp(96px, 36vw, 360px) | Display: one per page max (About name, trip name, footer IWTB) |
 
 Line-heights: display `.9`, voice `1.12`, body `1.55`, index `1.4`. Measure: body ≤ 60ch, secondary ≤ 36ch.
 
@@ -115,11 +117,13 @@ Line-heights: display `.9`, voice `1.12`, body `1.55`, index `1.4`. Measure: bod
 | `imagination` | #E9E4F0 | #1A1622 | #E0337A | Dreamlike, hand-drawn |
 | `about` | #0F0F0E | #ECE8DF | #C9B98E | Colophon, the author's page |
 
+The footer is one fixed panel on every page: paper `#DCD6C9`, ink `#161614` (§4).
+
 Text on images is always `#fff` with the bar using `mix-blend-mode: difference`. Accent is never used for text blocks.
 Contrast: body text ≥ 4.5:1 on its paper.
 
 ### 2.4 Motion: 3 durations, 2 easings
-`--d-fast: 240ms` (respond) · `--d-base: 600ms` (turn) · `--d-slow: 1200ms` (reveal, open)
+`--d-fast: 240ms` (small state changes) · `--d-base: 600ms` (turn) · `--d-slow: 1200ms` (reveal, open)
 `--ease: cubic-bezier(.7,0,.2,1)` (things that travel) · `--ease-out: cubic-bezier(.16,1,.3,1)` (things that arrive)
 Stagger step: 120ms. Max total sequence: 3s (opening only).
 
@@ -153,9 +157,6 @@ Every image on the site uses exactly one placement. Adding a new one requires ed
 | `inset-right` | cols 2–6 | cols 8–11 | Portrait images after a statement |
 | `inset-left` | cols 1–5 | cols 2–5 | Answering an inset-right |
 | `pair` | two stacked, second offset to col 2 | cols 2–6 + 8–11, second dropped `--s-9` | Two related images |
-| `strip` | horizontal swipe, item widths S/M/L = 52/66/80vw | S/M/L = 22/30/38vw | Chapter previews on home |
-
-- Strip items vary by **size class (S/M/L)** and **drop (0/1/2 × `--s-6`)** from `content.js`, not free numbers.
 - Captions: Index voice, under the image, left-aligned to the image edge.
 
 ### The hero: "IWTB by Cait"
@@ -166,7 +167,7 @@ A girl looks up, fascinated, at a small cluster of drifting stars: the "I want t
 - The stars drift on their own (slow figure-eight with gentle companion orbits); they do **not** follow the pointer. Her eyes track them, her head tilts
   toward them (≤ 6°), her mouth opens and she blushes as they come close. She blinks every 2.5–6s. These idle loops are the one
   exception to "no loops": they stop when the hero is off-screen and under reduced motion (she stands looking at the stars).
-  same hooks (`data-head`, `data-pupil`, `data-mouth`, `data-blush`, `data-orb`, `.lid`).
+  Code hooks: `data-head`, `data-pupil`, `data-mouth`, `data-blush`, `data-orb`, `.lid`.
 - No X-Files imagery (no UFO beam, no poster): the title is Cait's; the picture is her own idea of believing.
 
 ### The colophon (footer, every page)
@@ -175,7 +176,7 @@ Simple and quiet, after molo.com and kosbiotic.com: a light warm panel (#DCD6C9,
 - Columns of small mono caps links under underlined mono headings: **Index** (by trip: `Trip 01: Bali`, its chapters
   indented underneath, then `Trip 02: Destination unknown`, not a link; generated from `D.trips`), **About**, **Follow**
   (Instagram), **Contact** (email).
-- **IWTB** set across the full width, solid, in the chosen lettering. Then fine print: `© year Cait` and Back to top.
+- **IWTB** set across the full width, solid, in the Display voice. Then fine print: `© year Cait` and Back to top.
 - No newsletter, forms, icons, motion or pointer effects. Nothing else on the page repeats her name or contact.
 
 ### Page anatomy
@@ -185,35 +186,32 @@ Simple and quiet, after molo.com and kosbiotic.com: a light warm panel (#DCD6C9,
 
 ---
 
-## 5. Motion: the only four kinds
+## 5. Motion: the only three kinds
 
 | Motion | Book action | Spec | Where |
 |---|---|---|---|
-| **Shift** | Becoming another version | Hero only. Out: word rises out of its mask, figure drifts 32px away and blurs, glow fades (`--d-base`, `--ease`). In: glow → word → figure, one `--stagger` apart (`--d-base`, figure ×1.4, `--ease-out`). Direction follows the swipe. Theme changes with it. | Home hero |
-| **Open** | Opening the book | Words fade+unblur in, 400ms stagger; KV opens from a framed inset to full bleed, `--d-slow` `--ease`. Once per session, skippable. | Opening only |
-| **Turn** | Turning to a chapter | Tapped image morphs into the chapter KV (View Transition, `--d-base`×1.4 `--ease`); rest crossfades. Back = reverse, restoring scroll + strip position. | Route changes |
-| **Reveal** | Your eye arriving on a page | Fade + 16px rise, `--d-slow` `--ease-out`, once. Images reveal by unmasking (clip-path), never by sliding. | Blocks entering view |
+| **Open** | Opening the book | Words fade+unblur in, 400ms stagger. Once per session, skippable. | Opening only |
+| **Turn** | Turning a page | Route changes: the page crossfades (View Transition, `--d-base`×1.4 `--ease`); back restores the scroll position. Trips carousel: the next trip comes into focus while the last one blurs and shrinks (`--d-base`, `--ease`). | Route changes, trips carousel |
+| **Reveal** | Your eye arriving | Fade + 16px rise, `--d-slow` `--ease-out`, once. Images reveal by unmasking (clip-path), never by sliding. The trip name arrives in ink, the ink fades and the trip shows through the letters, then the chapter names (≤ 3s). | Blocks entering view, trip slide |
 
 Rules:
-- **No hover or pointer effects, anywhere** (decided with the client): no hover zoom, underline animation, nudges, colour
-  changes on hover, press fades, cursor-following lights or reveals. Links are a plain underline. Swiping/dragging the
-  strips is navigation, not an effect, and stays. Keyboard focus outlines stay (accessibility).
-- One thing moves at a time per screen. No parallax, no scroll-jacking, no loops (the grain is the only loop).
-- **No autoplay, with one exception: the hero.** It may advance by itself every 6s, only if: the active segment fills as a
-  visible timer; it starts after the opening; it pauses when the hero is off-screen or the tab is hidden; a Pause control exists;
-  **the first swipe, tap or segment press stops it for good** (the visitor takes over); it is off under reduced motion.
+- **No hover or pointer effects, anywhere** (decided with Cait): no hover zoom, underline animation, nudges, colour
+  changes on hover, press fades, cursor-following lights or reveals. Links are a plain underline. Swiping the trips
+  carousel is navigation, not an effect, and stays. Keyboard focus outlines stay (accessibility).
+- One thing moves at a time per screen. No parallax, no scroll-jacking, no autoplay.
+- No loops, except the film grain and the hero's idle drift (§4), which stops off-screen and under reduced motion.
 - Doodles (Imagination) draw once on reveal, `--d-slow`×1.5.
-- `prefers-reduced-motion`: all motion off, all content visible, transitions become instant.
+- `prefers-reduced-motion`: all motion off, all content visible (end states shown), transitions become instant.
 
 ---
 
 ## 6. Interaction
 
-- The rhythm is **scroll → swipe → enter → explore → return**. Return always restores where you were.
+- The rhythm is **scroll → choose a trip → enter a chapter → explore → return**. Return always restores where you were.
 - Tap targets ≥ 44px. Header is fixed, ≤ 48px tall, three items: `IWTB` (home) · context label · `About`.
-  The context label reads `Trip 01 / Bali` at the start of the book; when a chapter takes the screen it fades out
-  and the chapter's label fades in (`Ch. 01 / Rice Fields`), `--d-base` each way. Instant on route changes and reduced motion.
-- Strips: native scroll + snap on touch; mouse drag on desktop; keyboard-focusable; counter `01 / 06` + hairline progress.
+  The context label says where you are: `Trip 01 / Bali` on home, `Ch. 01 / Rice Fields` on a chapter, `Cait` on About.
+- Trips carousel: native scroll + snap (swipe, trackpad), ← → buttons with a `01 / 02` counter, arrow keys, or tap the
+  blurred neighbour. The last slide is always the next, empty trip.
 - No modals, no menus, no popups, no cookie banners (we don't use cookies).
 - Every route is a URL (`#/`, `#/bali/rice-fields`, `#/about`) and works when opened directly.
 
@@ -226,9 +224,9 @@ Rules:
   (*elevate, curated, unique, journey, immersive*), no exclamation marks.
 - Placeholders are written in `[brackets]` so they are easy to find. Never ship invented clients, quotes or figures.
 - Images: real photographs only, ~1600px long edge, JPEG/WebP q≈80, ≤ 350 KB each; `alt` describes the picture.
-- Hero cut-outs: the person from the shoot, background removed, **trimmed** to the figure, transparent PNG/WebP, ~2:3 portrait,
-  ~1600px tall, ≤ 400 KB. Same framing (head-to-waist) and same eye-line across versions, so the shift reads as one person
-  changing. Name them `cutout-01-rice.webp`, `cutout-02-street.webp`… in `images/bali/`.
+- Cut-outs (a figure with the background removed): transparent PNG/WebP, trimmed to the figure, ~1600px tall, ≤ 400 KB.
+- File names: lower case with dashes, by trip and chapter, e.g. `images/bali/rice-01.webp`. Each chapter's key visual is
+  its `page.kv`; it also shows through that chapter's share of the trip name on home.
 
 ---
 
@@ -270,6 +268,7 @@ A change is done when:
 3. It's checked with `prefers-reduced-motion: reduce`.
 4. It's served with the production CSP (the meta tag in `index.html`): zero CSP violations, zero console errors.
 5. Back/forward navigation and direct links still work, and return restores position.
+6. It's on its own branch, its preview link works, and Cait has seen it. It reaches `main` only when she says publish (§0).
 
 ---
 
@@ -280,7 +279,7 @@ The first prototype was built before this file existed. Bring it into line:
 - [ ] ~18 ad-hoc durations → 3 durations, 2 easings (§2.4)
 - [ ] ~18 ad-hoc spacing values → spacing scale (§2.1)
 - [ ] Image placements sized in free `vw` → column-based placements (§4)
-- [ ] Strip items use free `w`/`y` numbers → S/M/L size + 0/1/2 drop
+- [ ] Unused code from the old home chapter strips (`initStrips`, `.chapter-sec`, `.strip*` and the `data-enter` morph) → remove
 - [ ] Chapter title styles via `#ch-street` / `#ch-imagination` → `titleVoice` token from content
 - [ ] Middle-dot keyword strings (`Nature · Freedom · …`) and `→` on most links: generated-page tells (§8b); rewrite as plain text
 - [ ] Doodles are placeholder sketches → replace with Cait's own drawings (SVG or transparent PNG)
