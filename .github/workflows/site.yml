@@ -1,0 +1,77 @@
+# Publishes the site with GitHub Pages:
+#   main            -> https://caitiscatie.github.io/            (live)
+#   any other branch -> https://caitiscatie.github.io/preview/<branch>/   (preview, not linked anywhere)
+# <branch> is the branch name in lower case, with every character other than a-z, 0-9 and - turned into -
+# (claude/new-photos -> claude-new-photos). Previews of deleted branches disappear on the next run.
+# Repo setting needed once: Settings -> Pages -> Source: GitHub Actions.
+name: Site and previews
+
+on:
+  push:
+    branches: ["**"]
+  delete:
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Pages may only deploy from main, so a push to another branch asks main to rebuild everything.
+  relay:
+    if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run site.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Assemble live site and previews
+        run: |
+          set -eu
+          # Copy a branch's site files into a folder (docs and tooling are not published).
+          put() {
+            mkdir -p "$2"
+            git archive "$1" | tar -x -C "$2"
+            rm -rf "$2/.claude" "$2/.github" "$2/AGENTS.md" "$2/CLAUDE.md" "$2/README.md"
+          }
+          put origin/main _site
+          list=""
+          for ref in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin); do
+            name="${ref#origin/}"
+            case "$name" in main|HEAD|origin) continue ;; esac
+            slug=$(printf '%s' "$name" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9-' '-')
+            put "$ref" "_site/preview/$slug"
+            # Keep previews out of search engines.
+            sed -i 's#<meta charset="utf-8">#<meta charset="utf-8">\n  <meta name="robots" content="noindex">#' "_site/preview/$slug/index.html"
+            list="$list<li><a href=\"$slug/\">$name</a></li>"
+          done
+          mkdir -p _site/preview
+          printf '<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Previews</title><h1>Previews</h1><ul>%s</ul>\n' "$list" > _site/preview/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

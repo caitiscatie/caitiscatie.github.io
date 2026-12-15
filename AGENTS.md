@@ -41,14 +41,19 @@ Cait is an artist, not a developer. She will ask for things in plain words ("put
   CSS terms or tool output unless she asks. Show screenshots of the result when you can.
 - **Where she works:** Claude Code on the web (claude.ai/code) on the GitHub repo `caitiscatie/caitiscatie.github.io`.
   She has no local copy and no localhost. Never ask her to clone, download or open a terminal.
-- **"Show me the site":** in a web session, render the page in headless Chrome and show her screenshots (phone and
-  desktop). On a local machine, you may also start a static server and give her the link.
+- **Every change happens on a branch, never straight on `main`.** Start a branch for her request (in a web session you
+  already have one), commit, and push it. `.github/workflows/site.yml` then publishes that branch as a **preview**:
+  `https://caitiscatie.github.io/preview/<branch>/`, where `<branch>` is the branch name in lower case with every
+  character other than a-z, 0-9 and `-` turned into `-` (`claude/new-photos` -> `claude-new-photos`).
+  It is ready 1–2 minutes after the push (check the Actions run if you can).
+- **"Show me the site" / after every change:** give her the preview link to open on her phone, plus screenshots
+  (phone and desktop) in the chat. Keep pushing to the same branch while she asks for tweaks; the same link updates.
 - **Photos she sends:** resize/compress them yourself to the specs in §7 (on macOS `sips` works without installing
   anything), save them in `images/<trip>/`, write a real `alt`, and wire them in `js/content.js`.
-- **Nothing goes live until she says "publish"** (or clearly equivalent). Publishing = the change reaches `main`; GitHub
-  Pages serves it at https://caitiscatie.github.io about a minute later. In a web session you work on your own branch:
-  open a pull request into `main` and tell her, in one sentence, to press the green **Merge** button on it. If you can
-  push to `main` directly, do that instead. Tell her when it's live. Until she says publish, keep work on the branch.
+- **Nothing goes live until she says "publish"** (or clearly equivalent). Publishing = merging the branch into `main`:
+  open a pull request (title in plain words, the preview link in its description) and tell her, in one sentence, to
+  press the green **Merge** button. If you are able to merge it yourself, ask her first, then do it. The live site
+  updates 1–2 minutes later; tell her when it's live. Then delete the branch, which removes its preview.
 - **"Go back" / "undo":** restore the previous version from git, show her, and confirm.
 - If her request breaks a rule here, tell her plainly what the rule protects and offer the closest option; if she still
   wants it, update the rule here first, then the site.
@@ -230,7 +235,9 @@ Rules:
 ## 8. Engineering rules
 
 - **Static only**: HTML, CSS and vanilla JS. No framework, no build step, no npm dependencies.
-- **Hosting: GitHub Pages** (`main` branch, root; `.nojekyll` keeps Jekyll off). No other host for now.
+- **Hosting: GitHub Pages, deployed by `.github/workflows/site.yml`** (repo setting: Pages → Source: *GitHub Actions*).
+  `main` is the live site; every other branch is a preview under `/preview/<branch>/` (noindex). Keep every path in the
+  site **relative** (`css/style.css`, never `/css/style.css`) or previews break. No other host for now.
 - **The CSP is the `<meta http-equiv="Content-Security-Policy">` in `index.html`** (Pages can't send headers). The meta tag can't set `frame-ancestors`/X-Frame-Options; accepted on Pages.
 - The repo is public on Pages: never commit secrets, private photos or unreleased client work.
 - **Security (strict CSP, see hosting above)**:

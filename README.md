@@ -18,11 +18,13 @@ and Claude makes the change, shows it to you, and only publishes it when you say
    - *"The Street chapter feels too dark, make it calmer."*
    - *"Add Trip 02: Tokyo, with two chapters, Night and Train."*
    - *"Publish it."*
-4. Claude shows you the result before anything goes online. If you don't like it, just say what's wrong:
-   *"too big"*, *"I preferred it before"*, *"make it feel more like a printed book"*. That's enough.
+4. Claude makes the change on a private draft and gives you a **preview link**
+   (it looks like `caitiscatie.github.io/preview/...`). Open it on your phone. The real site doesn't change.
+5. If you don't like it, just say what's wrong: *"too big"*, *"I preferred it before"*,
+   *"make it feel more like a printed book"*. That's enough. The same preview link updates.
 
-Nothing goes live until you say **"publish"**. Claude may then show you a green **Merge** button on GitHub: press it,
-and about a minute later the site at https://caitiscatie.github.io is updated.
+Nothing goes live until you say **"publish"**. Claude then gives you a green **Merge** button on GitHub: press it,
+and a minute or two later the site at https://caitiscatie.github.io is updated.
 
 ## Good to know
 
