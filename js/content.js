@@ -67,37 +67,74 @@ window.IWTB = {
      Everything in [brackets] is a placeholder. Empty src = a placeholder plate.
      get.href: only "mailto:..." or "https://..." become a link; empty shows "Coming soon" with no link. */
   release: {
-    label: "New",                       // header and footer label
-    name: "Keep Looking Up.",            // big title on the cover; header shows "New / <name>"
-    kicker: "New release / T-Shirt (White)",
-    kv: { src: "images/release/kv-01.webp", focus: "34% 50%", alt: "A young man in a black head wrap and a white printed T-shirt smiles down at the camera from tall rice grass, under a deep blue sky with banana leaves and a palm at the edges", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
-    statement: "Look up at the sky, and there is a world you don't know yet.",
-    // Two photos side by side, edge to edge (stacked on a phone), after the statement.
-    pair: [
-      { src: "", alt: "[Keep Looking Up series, photo one]", ratio: "4/5", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
-      { src: "", alt: "[Keep Looking Up series, photo two]", ratio: "4/5", ph: "field", tone: ["#B9D3EA", "#7FA35A", "#2F3A1A"] }
-    ],
-    story: {
-      label: "The story",                // heading above the swipe row
-      items: [
-        { src: "", alt: "[Concept photo one]", ratio: "4/5", caption: "01 [Where it begins]", ph: "haze", tone: ["#EEE6D6", "#C9B98E", "#6F6A5E"] },
-        { src: "", alt: "[Concept photo two]", ratio: "4/5", caption: "02 [Someone appears]", ph: "figure", tone: ["#E4E1DA", "#B9B4A8", "#2A2925"] },
-        { src: "", alt: "[Concept photo three]", ratio: "4/5", caption: "03 [Something changes]", ph: "field", tone: ["#EADBB8", "#86934A", "#34401D"] },
-        { src: "", alt: "[Concept photo four]", ratio: "4/5", caption: "04 [Another version]", ph: "night", tone: ["#D6E4F0", "#3B5266", "#0B1015"] },
-        { src: "", alt: "[Concept photo five]", ratio: "4/5", caption: "05 [Where it ends]", ph: "haze", tone: ["#F0CF9A", "#C38F52", "#5B3D1F"] }
-      ]
-    },
-    get: {
-      label: "How to get it",
-      status: "Coming soon",
-      note: "KEEP LOOKING UP. T-Shirt (White), ¥8,800 JPY. [Release date and where it will be available.]",
-      text: "",                          // link text, e.g. "Shop now"
-      href: ""                           // e.g. "https://your-shop.com/item"
-    },
-    credits: [
-      ["Design", "[Name]"],
-      ["Photography", "[Name]"],
-      ["Made in", "[Place]"]
+    label: "New",                        // footer column heading
+    title: "New releases",               // header label and page title
+    /* Each item is a set: an a-kv (cover) and a b-detail (a seamless strip of details you swipe sideways).
+       A set can leave out its cover (kv) and have only the strip. theme: a palette from AGENTS.md §2.3.
+       trips: true puts the BALI block right under that set's cover (first item only).
+       Strip panel: kicker, title, lines (short lines), link { text, href } (href "#/..." or "https://..."). */
+    sets: [
+      {
+        id: "keep-looking-up",
+        theme: "release",
+        kicker: "Inari / T-Shirt (White)",
+        name: "Keep Looking Up.",
+        kv: { src: "images/release/kv-01.webp", focus: "34% 50%", alt: "A young man in a black head wrap and a white printed T-shirt smiles down at the camera from tall rice grass, under a deep blue sky with banana leaves and a palm at the edges", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
+        trips: true,
+        statement: "Look up at the sky, and there is a world you don't know yet.",
+        detail: {
+          kicker: "Inari / Details",
+          title: "Keep Looking Up.",
+          lines: ["T-Shirt (White)", "\u00a58,800 JPY"],
+          items: [
+            { src: "", alt: "[Keep Looking Up, detail one]", ratio: "4/5", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
+            { src: "", alt: "[Keep Looking Up, detail two]", ratio: "3/4", ph: "field", tone: ["#B9D3EA", "#7FA35A", "#2F3A1A"] },
+            { src: "", alt: "[Keep Looking Up, detail three]", ratio: "4/5", ph: "haze", tone: ["#DDE9F4", "#A9C3DA", "#5D7890"] },
+            { src: "", alt: "[Keep Looking Up, detail four]", ratio: "2/3", ph: "figure", tone: ["#C9DCEC", "#6E9A4A", "#1E2A14"] }
+          ]
+        },
+        get: { status: "Coming soon", note: "KEEP LOOKING UP. T-Shirt (White), \u00a58,800 JPY. [Release date and where it will be available.]", text: "", href: "" }
+      },
+      {
+        id: "i-want-to-believe",
+        theme: "street",                 // the night palette, as in the Street chapter
+        kicker: "Long T-Shirt (White)",
+        name: "I Want to Believe.",
+        kv: { src: "", alt: "[I Want to Believe long tee, night key visual]", ratio: "4/5", ph: "night", tone: ["#D6E4F0", "#3B5266", "#0B1015"] },
+        detail: {
+          kicker: "Long tee / Details",
+          title: "I Want to Believe.",
+          lines: ["Long T-Shirt (White)", "[Price]"],
+          items: [
+            { src: "images/release/long-tee-back.webp", alt: "The back of a white long-sleeved T-shirt printed in grey varsity letters: Unidentified Flying Object Research, I Want To Believe", ratio: "1/1", ph: "haze", tone: ["#F2F2F2", "#D9D9D9", "#8A8A8A"] },
+            { src: "", alt: "[Long tee, night detail one]", ratio: "3/4", ph: "night", tone: ["#D6E4F0", "#3B5266", "#0B1015"] },
+            { src: "", alt: "[Long tee, night detail two]", ratio: "4/5", ph: "street", tone: ["#9FB0BB", "#4A5862", "#15191C"] },
+            { src: "", alt: "[Long tee, night detail three]", ratio: "2/3", ph: "night", tone: ["#C9D6E2", "#2E4254", "#090D11"] }
+          ]
+        },
+        get: { status: "Coming soon", note: "I WANT TO BELIEVE. Long T-Shirt (White). [Price, release date and where it will be available.]", text: "", href: "" }
+      },
+      {
+        id: "imagination",
+        theme: "imagination",
+        detail: {
+          kicker: "Chapter 03",
+          title: "Imagination",
+          lines: [
+            "Experimental visual artwork",
+            "Sketches, illustrations and graffiti-inspired elements",
+            "Imaginary creatures, angels, devils and alternative versions of ourselves",
+            "Everything is possible"
+          ],
+          link: { text: "Open the chapter", href: "#/bali/imagination" },
+          items: [
+            { src: "", alt: "[Imagination, artwork one]", ratio: "4/5", ph: "sketch", tone: ["#EFE9DD", "#D9CFBD", "#1A1714"], doodle: "angel" },
+            { src: "", alt: "[Imagination, artwork two]", ratio: "3/4", ph: "night", tone: ["#F0C7C0", "#6B2A2A", "#120A0A"], doodle: "devil" },
+            { src: "", alt: "[Imagination, artwork three]", ratio: "1/1", ph: "haze", tone: ["#2B2440", "#16122A", "#07060D"], doodle: "stars" },
+            { src: "", alt: "[Imagination, artwork four]", ratio: "2/3", ph: "figure", tone: ["#EFE9DD", "#C9BEA8", "#1A1714"], doodle: "angel" }
+          ]
+        }
+      }
     ]
   },
 

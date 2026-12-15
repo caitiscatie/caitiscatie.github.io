@@ -25,19 +25,19 @@
   --t-giant: clamp(96px, 36vw, 360px);
   --d-fast: 240ms; --d-base: 600ms; --d-slow: 1200ms; --stagger: 120ms;
 }
-body[data-theme="street"] {
+body[data-theme="street"], .r-set[data-theme="street"] {
   --paper: #15181A; --ink: #D9DEE1; --muted: rgba(217, 222, 225, .55);
   --line: rgba(217, 222, 225, .16); --accent: #9FB0BB;
 }
-body[data-theme="about"] {
+body[data-theme="about"], .r-set[data-theme="about"] {
   --paper: #0F0F0E; --ink: #ECE8DF; --muted: rgba(236, 232, 223, .52);
   --line: rgba(236, 232, 223, .16); --accent: #C9B98E;
 }
-body[data-theme="release"] {
+body[data-theme="release"], .r-set[data-theme="release"] {
   --paper: #F3F1EC; --ink: #161614; --muted: rgba(22, 22, 20, .56);
   --line: rgba(22, 22, 20, .16); --accent: #8A9A55;
 }
-body[data-theme="imagination"] {
+body[data-theme="imagination"], .r-set[data-theme="imagination"] {
   --paper: #E9E4F0; --ink: #1A1622; --muted: rgba(26, 22, 34, .55);
   --line: rgba(26, 22, 34, .16); --accent: #E0337A;
 }
@@ -433,33 +433,44 @@ body.opened .hero-sub { animation: hv-fade-in var(--d-slow) var(--ease-out) var(
 .next-title { font: var(--display-w) clamp(40px, 13vw, 110px)/.92 var(--sans); letter-spacing: -.05em; text-transform: uppercase; }
 .back-link { justify-self: start; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 
-/* ---------- New release page (#/release) ---------- */
+/* ---------- New releases page (#/release): sets of a-kv + b-detail ---------- */
+.r-set { background: var(--paper); color: var(--ink); }
 .r-title { overflow-wrap: anywhere; }
-/* bleed-pair placement: two photos edge to edge, stacked on a phone, side by side on desktop */
-.f-pair-bleed { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: var(--s-9); }
-.r-link { color: var(--ink); flex: none; }
-.r-story { margin-bottom: var(--s-9); }
-.r-story-h { padding: 0 var(--pad) var(--s-4); }
-.r-row {
-  list-style: none; margin: 0; padding: 0 var(--pad);
-  display: flex; gap: var(--s-3);
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
+.r-link { color: var(--ink); flex: none; justify-self: start; align-self: flex-start; }
+/* strip placement (b-detail): one seamless row, every picture the full strip height, no gaps (after durup.com) */
+.r-strip { position: relative; margin-bottom: var(--s-9); }
+.r-track {
+  list-style: none; margin: 0; padding: 0; display: flex; height: 72svh;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity;
   overscroll-behavior-x: contain; scrollbar-width: none;
 }
-.r-row::-webkit-scrollbar { display: none; }
-/* Row placement: each card is 5 of 6 columns on mobile, so the next one shows at the edge. */
-.r-row li { flex: 0 0 calc((100% - 5 * var(--s-3)) / 6 * 5 + 4 * var(--s-3)); scroll-snap-align: start; }
-.r-cap { margin-top: var(--s-2); color: var(--muted); }
+.r-track::-webkit-scrollbar { display: none; }
+.r-track > li { flex: none; height: 100%; scroll-snap-align: start; }
+.r-cell { aspect-ratio: var(--r, 4 / 5); }
+.r-cell .plate { width: 100%; height: 100%; }
+/* The text panel opens the strip: 4 of 6 columns on a phone, so the first picture already shows beside it. */
+.r-panel {
+  width: calc((100vw - 2 * var(--pad) - 5 * var(--s-3)) / 6 * 4 + 3 * var(--s-3) + var(--pad));
+  padding: var(--s-5) var(--s-5) var(--s-5) var(--pad);
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-5);
+}
+.r-panel .mono { color: var(--muted); }
+.r-panel-body { display: grid; gap: var(--s-4); }
+.r-panel-title { margin: 0; font: var(--display-w) var(--t-lead)/.9 var(--sans); letter-spacing: -.05em; text-transform: uppercase; }
+.r-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); font-size: var(--t-small); max-width: 36ch; }
+.r-nav { display: none; }
 .r-get { padding: 0 var(--pad) var(--s-9); display: grid; gap: var(--s-4); justify-items: start; }
 .r-status { margin: 0; font: var(--display-w) var(--t-h2)/.9 var(--sans); letter-spacing: -.05em; text-transform: uppercase; }
 .r-note { margin: 0; font-size: var(--t-small); color: var(--muted); max-width: 36ch; }
+.r-set .c-statement { padding-top: var(--s-9); }
 @media (min-width: 900px) {
-  .f-pair-bleed { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--s-10); }
-  .r-story, .r-get { margin-bottom: var(--s-10); }
+  .r-strip, .r-get { margin-bottom: var(--s-10); }
   .r-get { padding-bottom: 0; }
-  .r-row { gap: var(--s-5); scroll-padding-inline: var(--pad); }
-  /* Desktop: each card is 3 of 12 columns, four in view and the fifth at the edge. */
-  .r-row li { flex-basis: calc((100% - 11 * var(--s-5)) / 12 * 3 + 2 * var(--s-5)); }
+  .r-track { height: 88svh; }
+  /* Desktop: the panel is 3 of 12 columns. */
+  .r-panel { width: calc((100vw - 2 * var(--pad) - 11 * var(--s-5)) / 12 * 3 + 2 * var(--s-5) + var(--pad)); }
+  /* Sideways steps for a mouse wheel that only scrolls down; a trackpad or swipe works too. */
+  .r-nav { display: flex; justify-content: flex-end; gap: var(--s-5); padding: var(--s-4) var(--pad) 0; }
 }
 
 /* ---------- Reveal on scroll ---------- */

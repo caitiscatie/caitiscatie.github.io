@@ -64,6 +64,9 @@
       const im = d.focus && $("img", el);
       if (im) im.style.objectPosition = d.focus; // which part of the photo stays in view when it is cropped
     });
+    $$("[data-ratio-w]", root).forEach((el) => {
+      if (RATIO.test(el.dataset.ratioW)) el.style.setProperty("--r", el.dataset.ratioW.replace("/", " / "));
+    });
     $$("[data-w]", root).forEach((el) => {
       const w = parseFloat(el.dataset.w), y = parseFloat(el.dataset.y);
       if (w > 0 && w <= 100) el.style.setProperty("--w", w);
@@ -404,48 +407,65 @@
       </section>`;
   }
 
-  /* ---------- New release (one item, #/release) ----------
-     After molo.com: one picture and the name first, then the trips (BALI) so the book is one tap away,
-     Cait's line, two photos side by side edge to edge, a swipe row of concept photos, and how to get it. */
-  function releaseHTML() {
-    const R = D.release;
-    const href = safeHref(R.get.href);
-    const ext = href.startsWith("https:") ? ' target="_blank" rel="noopener noreferrer"' : "";
-    return `
+  /* ---------- New releases (#/release) ----------
+     Each item is a set (Cait's a-b): a-kv, one picture and the name (after molo.com), then b-detail,
+     a seamless strip of details you swipe sideways (after durup.com). The first set has BALI and a line in between. */
+  const linkHTML = (l) => {
+    if (!l || !l.text) return "";
+    const h = /^#\/[\w\/-]*$/.test(l.href || "") ? l.href : safeHref(l.href);
+    if (!h) return "";
+    const ext = h.startsWith("https:") ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return `<a class="mono r-link" href="${esc(h)}"${ext}>${esc(l.text)}</a>`;
+  };
+
+  function setHTML(S, first) {
+    const d = S.detail;
+    const kv = S.kv ? `
       <section class="c-hero">
-        <div class="c-kv">${plate(R.kv, "kv")}</div>
+        <div class="c-kv">${plate(S.kv, first ? "kv" : "")}</div>
         <div class="c-hero-text">
-          <p class="mono">${esc(R.kicker)}</p>
-          <h1 class="c-title r-title">${esc(R.name)}</h1>
+          <p class="mono">${esc(S.kicker)}</p>
+          ${first ? "<h1" : "<h2"} class="c-title r-title">${esc(S.name)}${first ? "</h1>" : "</h2>"}
         </div>
-      </section>
-
-      ${tripsHTML("")}
-
-      <p class="c-statement r-statement" data-reveal>${esc(R.statement)}</p>
-
-      ${R.pair && R.pair.length ? `<div class="f f-pair-bleed" data-reveal>${R.pair.map((img) => plate(img)).join("")}</div>` : ""}
-
-      <section class="r-story" id="r-story" data-reveal>
-        <p class="mono r-story-h">${esc(R.story.label)}</p>
-        <ul class="r-row" tabindex="0" aria-label="${esc(R.story.label)}, swipe to see more">
-          ${R.story.items.map((d) => `<li>${plate(d)}<p class="mono r-cap">${esc(d.caption)}</p></li>`).join("")}
+      </section>` : "";
+    const strip = d ? `
+      <section class="r-strip" data-reveal aria-label="${esc(d.title)}: details">
+        <ul class="r-track" tabindex="0" aria-label="${esc(d.title)}, swipe sideways for more">
+          <li class="r-panel">
+            <p class="mono">${esc(d.kicker)}</p>
+            <div class="r-panel-body">
+              <p class="r-panel-title">${esc(d.title)}</p>
+              ${(d.lines || []).length ? `<ul class="r-lines">${d.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+            </div>
+            ${linkHTML(d.link)}
+          </li>
+          ${d.items.map((img) => `<li class="r-cell" data-ratio-w="${esc(img.ratio || "4/5")}">${plate(img)}</li>`).join("")}
         </ul>
-      </section>
-
+        <div class="r-nav">
+          <button type="button" class="tt-btn" data-strip="-1" aria-label="Back">←</button>
+          <button type="button" class="tt-btn" data-strip="1" aria-label="More">→</button>
+        </div>
+      </section>` : "";
+    const get = S.get ? `
       <section class="r-get" data-reveal>
-        <p class="mono">${esc(R.get.label)}</p>
-        <p class="r-status">${esc(R.get.status)}</p>
-        <p class="r-note">${esc(R.get.note)}</p>
-        ${href && R.get.text ? `<a class="mono r-link" href="${esc(href)}"${ext}>${esc(R.get.text)}</a>` : ""}
-      </section>
+        <p class="mono">How to get it</p>
+        <p class="r-status">${esc(S.get.status)}</p>
+        <p class="r-note">${esc(S.get.note)}</p>
+        ${linkHTML({ text: S.get.text, href: S.get.href })}
+      </section>` : "";
+    return `
+      <div class="r-set" data-theme="${esc(S.theme || "release")}" id="set-${esc(S.id)}">
+        ${kv}
+        ${S.trips ? tripsHTML("") : ""}
+        ${S.statement ? `<p class="c-statement r-statement" data-reveal>${esc(S.statement)}</p>` : ""}
+        ${strip}
+        ${get}
+      </div>`;
+  }
 
-      <section class="credits" data-reveal>
-        <p class="mono">Credits</p>
-        <dl>${R.credits.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      </section>
-
-      <nav class="c-next">
+  function releaseHTML() {
+    return `${D.release.sets.map((S, i) => setHTML(S, i === 0)).join("")}
+      <nav class="c-next r-end">
         <a href="#/" class="mono back-link" data-back>Back to the book</a>
       </nav>`;
   }
@@ -468,7 +488,7 @@
         <p class="col-statement">${esc(P.title)}.<br>${esc(P.footer || "")}</p>
         <div class="col-cols">
           ${col("Index", trips)}
-          ${D.release ? col(D.release.label, li(`<a href="#/release" data-about>${esc(D.release.name)}</a>`)) : ""}
+          ${D.release ? col(D.release.label, D.release.sets.filter((x) => x.name).map((x) => li(`<a href="#/release" data-about>${esc(x.name)}</a>`)).join("")) : ""}
           ${col("About", li(`<a href="#/about" data-about>About ${esc(A.name)}</a>`))}
           ${col("Follow", social.map((c) => li(contactHTML(c))).join(""))}
           ${email ? col("Contact", li(contactHTML(email))) : ""}
@@ -724,8 +744,8 @@
         observeTripTitles(chapterEl);
         initTripCarousel(chapterEl);
         setTheme("release");
-        setLabel(`${D.release.label} / ${D.release.name}`, true);
-        document.title = `${D.release.name}: ${D.project.title}`;
+        setLabel(D.release.title, true);
+        document.title = `${D.release.title}: ${D.project.title}`;
         scrollTo(0, 0);
         observeReveals(chapterEl);
       } else {
@@ -758,6 +778,12 @@
         ? $(".plate", enter)
         : $(".strip-item .plate", enter.closest(".chapter-sec"));
       if (p) name((sourcePlate = p));
+      return;
+    }
+    const step = e.target.closest("[data-strip]");
+    if (step) {
+      const t = $(".r-track", step.closest(".r-strip"));
+      t.scrollBy({ left: Number(step.dataset.strip) * t.clientWidth * 0.8, behavior: reduceMotion ? "auto" : "smooth" });
       return;
     }
     const to = e.target.closest("[data-scrollto]");

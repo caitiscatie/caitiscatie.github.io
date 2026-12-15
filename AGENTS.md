@@ -158,8 +158,7 @@ Every image on the site uses exactly one placement. Adding a new one requires ed
 | `inset-right` | cols 2–6 | cols 8–11 | Portrait images after a statement |
 | `inset-left` | cols 1–5 | cols 2–5 | Answering an inset-right |
 | `pair` | two stacked, second offset to col 2 | cols 2–6 + 8–11, second dropped `--s-9` | Two related images |
-| `bleed-pair` | two stacked, full width, no gap | two side by side, edge to edge (6 + 6 cols, no gutter) | Two photos after a statement (release page) |
-| `row` | swipe row, each card 5 cols (the next peeks in) | swipe row, each card 3 cols | A sequence of concept photos that tells a story (release page only) |
+| `strip` (b-detail) | one seamless sideways row, 72svh tall, no gaps; a text panel (4 cols) opens it, then every photo at full strip height, width from its ratio | same, 88svh tall, panel 3 cols, ← → steps for mouse users | An item's details (release page, after durup.com) |
 - Captions: Index voice, under the image, left-aligned to the image edge.
 
 ### The hero: "IWTB by Cait"
@@ -185,10 +184,11 @@ Simple and quiet, after molo.com and kosbiotic.com: a light warm panel (#DCD6C9,
 ### Page anatomy
 - **Home:** Opening → Hero: *IWTB by Cait* → Intro (one statement + "Everything is possible.") → Trips (one full screen, a carousel after mainrose.com: the trip in the middle is sharp, its neighbours blurred and smaller at the sides; ← → buttons with a `01 / 02` counter, swipe, keys, or tap a neighbour. Trip 01 / **BALI** arrives in solid ink, the ink fades and each chapter's key visual shows through its share of the letters, chapter names underneath. The last slide is always the next trip: an outlined **?**, `Destination unknown`, `Coming soon`, empty until it exists) → Colophon. Chapters are not on the home page: they live inside their trip, entered from its slide (tap the trip name for chapter 01, or a chapter name). Each thing appears once.
 - **Chapter:** Hero (bleed KV + title) → Statement (voice) → inset-right → Text → bleed → inset-left → Product (optional) → Credits → Next chapter.
-- **Release** (`#/release`, data in `D.release`, after molo.com, order set by Cait): Hero (bleed KV + item name, mono kicker)
-  → Trips (the same BALI carousel as home, so the book is one tap away) → Statement (voice) → `bleed-pair`
-  → The story (`row` of concept photos, numbered captions) → How to get it (status in Display `--t-h2`, a note, an optional link)
-  → Credits → Back to the book. Header label: `New / <item name>`. Reached from the colophon ("New") and by direct link.
+- **Release** (`#/release`, data in `D.release.sets`, structure set by Cait): a list of **sets**, each an **a-kv**
+  (bleed KV + item name, mono kicker; after molo.com) and a **b-detail** (`strip`), then How to get it (status in Display
+  `--t-h2`, a note, an optional link). A set has its own palette (`theme`), e.g. the long tee uses `street` for night.
+  Set 1 (Keep Looking Up., Inari) has the BALI trips block and Cait's line between its a and b. A set may be b only
+  (Chapter 03 Imagination). Header label: `New releases`. Reached from the colophon ("New") and by direct link.
   No cart, prices grid or forms.
 - **About:** Single spread — Name (giant) + author metadata & Back link paired with Portrait (`inset-right`), closed by the Colophon.
 
