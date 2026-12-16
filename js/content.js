@@ -90,8 +90,7 @@ window.IWTB = {
             { src: "images/release/inari-01.webp", alt: "Waist-down view of him standing in tall rice grass in the printed white T-shirt, a sarong and sandals, a banana leaf in the foreground", ratio: "3/2", ph: "field", tone: ["#BFD7A0", "#6E9A4A", "#1E2A14"] },
             { src: "images/release/inari-02.webp", alt: "Seen from low in the grass, he walks through the rice field laughing, blue sky and palms behind him", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
             { src: "images/release/inari-03.webp", alt: "Mid-step, he swings past the camera with a smile, the T-shirt's printed sleeve catching the light", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
-            { src: "images/release/inari-04.webp", alt: "Still walking, he looks up at the sky and laughs, the rice grass at his knees", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] },
-            { src: "images/release/inari-05.webp", alt: "From behind, he walks away into the field, the large circular print on the back of the T-shirt under a banana leaf", ratio: "2/3", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] }
+            { src: "images/release/inari-04.webp", alt: "Still walking, he looks up at the sky and laughs, the rice grass at his knees", ratio: "3/2", ph: "figure", tone: ["#9CC2E6", "#5C8F3A", "#1E2A14"] }
           ]
         },
         get: { status: "Coming soon", note: "KEEP LOOKING UP. T-Shirt (White), \u00a58,800 JPY. [Release date and where it will be available.]", text: "", href: "" }
