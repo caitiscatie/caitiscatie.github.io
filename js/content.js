@@ -176,28 +176,27 @@ window.IWTB = {
             { src: "", alt: "Late afternoon", ratio: "4/5", caption: "Late afternoon, going home", ph: "haze", tone: ["#F0CF9A", "#C38F52", "#5B3D1F"], w: 74, y: 40 }
           ],
           page: {
-            kv: { src: "", alt: "Rice Fields, key visual", ratio: "4/5", ph: "field", tone: ["#EADBB8", "#86934A", "#34401D"] },
+            kv: { src: "images/release/inari-02.webp", focus: "42% 50%", alt: "Seen from low in the grass, a young man in a white printed T-shirt and sarong walks through the rice field laughing, blue sky and palms behind him", ratio: "3/2", ph: "field", tone: ["#9CC2E6", "#86934A", "#34401D"] },
             statement: "Before the camera, there was just the field: wind moving through it in waves, and the strange calm of being somewhere you do not need to explain yourself.",
             text: [
-              "The Rice Fields chapter began as key visuals for two products from an independent beauty brand. Shooting in the terraces, the work kept drifting away from the products and toward the place: the light, the quiet, and how easy it was to feel like a different version of yourself there.",
+              "The Rice Fields chapter began as pictures for Inari's Keep Looking Up. T-shirt. Shooting in the terraces, the work kept drifting away from the shirt and toward the place: the light, the quiet, and how easy it was to feel like a different version of yourself there.",
               "These images keep that drift. They are about nature as a kind of freedom, and about the connection you find with yourself once nobody is watching."
             ],
             supporting: [
-              { src: "", alt: "Figure in the field", ratio: "3/4", caption: "Plate 02: Standing still for a long time", ph: "figure", tone: ["#D8D2B9", "#A9A57A", "#2A2B1E"] },
-              { src: "", alt: "Haze over the valley", ratio: "3/2", caption: "Plate 03: Haze, nine a.m.", ph: "haze", tone: ["#F1E6CC", "#C9B98E", "#7F7A55"] },
-              { src: "", alt: "Water in the paddies", ratio: "4/5", caption: "Plate 05: The sky, repeated in water", ph: "field", tone: ["#DCE3DA", "#9CAE86", "#4A5634"] }
+              { src: "images/release/inari-05.webp", alt: "From behind, he walks away into the field, the large circular print on the back of the T-shirt under a banana leaf", ratio: "2/3", caption: "Plate 02: Walking away, the back of the shirt", ph: "figure", tone: ["#9CC2E6", "#A9A57A", "#2A2B1E"] },
+              { src: "images/bali/rice-grass.webp", alt: "Low in the rice grass: his legs, a patterned sarong and bare feet among the long green blades, blue sky above", ratio: "3/2", caption: "Plate 03: Knee-deep in the grass", ph: "field", tone: ["#9CC2E6", "#86934A", "#34401D"] },
+              { src: "images/release/inari-04.webp", focus: "62% 50%", alt: "Still walking, he looks up at the sky and laughs, the rice grass at his knees", ratio: "4/5", caption: "Plate 04: Looking up", ph: "field", tone: ["#9CC2E6", "#9CAE86", "#4A5634"] }
             ],
             product: {
               label: "In this chapter",
-              brand: "[Brand name]",
+              brand: "Inari",
               items: [
-                { name: "[Product one]", note: "Short line about the product and how it appears in the images." },
-                { name: "[Product two]", note: "Short line about the product and how it appears in the images." }
+                { name: "KEEP LOOKING UP. T-Shirt (White)", note: "\u00a58,800 JPY. Worn in every picture in this chapter." }
               ]
             },
             credits: [
               ["Creative direction", "[Name]"],
-              ["Photography", "[Name]"],
+              ["Photography", "Cait"],
               ["Concept", "[Name]"],
               ["Client", "Inari"],
               ["Location", "Bali, Indonesia"]
