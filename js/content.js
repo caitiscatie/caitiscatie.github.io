@@ -98,21 +98,23 @@ window.IWTB = {
       {
         id: "i-want-to-believe",
         theme: "street",                 // the night palette, as in the Street chapter
-        kicker: "Long T-Shirt (White)",
-        name: "I Want to Believe.",
-        kv: { src: "", alt: "[I Want to Believe long tee, night key visual]", ratio: "4/5", ph: "night", tone: ["#D6E4F0", "#3B5266", "#0B1015"] },
+        kicker: "Street / Night",
+        name: "IWANTTO\u200bBELIEVE White Tee",
+        kv: { src: "images/release/night-kv.webp", alt: "At night, a boy in a white long tee stands with his back to us, arms spread wide across a blue tiled mural of a city", ratio: "3/2", focus: "50% 40%" },
         detail: {
-          kicker: "Long tee / Details",
-          title: "I Want to Believe.",
-          lines: ["Long T-Shirt (White)", "[Price]"],
+          kicker: "Street / Details",
+          title: "IWANTTO\u200bBELIEVE White Tee",
+          lines: ["White Tee", "\u00a59,500 JPY (tax incl.)"],
           items: [
-            { src: "images/release/long-tee-back.webp", alt: "The back of a white long-sleeved T-shirt printed in grey varsity letters: Unidentified Flying Object Research, I Want To Believe", ratio: "1/1", ph: "haze", tone: ["#F2F2F2", "#D9D9D9", "#8A8A8A"] },
-            { src: "", alt: "[Long tee, night detail one]", ratio: "3/4", ph: "night", tone: ["#D6E4F0", "#3B5266", "#0B1015"] },
-            { src: "", alt: "[Long tee, night detail two]", ratio: "4/5", ph: "street", tone: ["#9FB0BB", "#4A5862", "#15191C"] },
-            { src: "", alt: "[Long tee, night detail three]", ratio: "2/3", ph: "night", tone: ["#C9D6E2", "#2E4254", "#090D11"] }
+            { src: "images/release/night-01.webp", alt: "In a steel kitchen, he kicks one foot up at the camera, arms out, a film poster on the wall behind", ratio: "2/3" },
+            { src: "images/release/night-02.webp", alt: "From behind at night: the back of a white tee printed with a green swirling eye and the words Invasion and I Want To Believe", ratio: "3/2" },
+            { src: "images/release/night-03.webp", alt: "In the kitchen, he pulls a pair of white sunglasses down over his eyes", ratio: "2/3" },
+            { src: "images/release/night-04.webp", alt: "Leaning on a tree trunk at night, his back to us, the varsity print on the long tee: Unidentified Flying Object Research", ratio: "2/3" },
+            { src: "images/release/night-05.webp", alt: "Sunglasses pushed up on his head, he glances sideways in a tiled kitchen", ratio: "3/2" },
+            { src: "images/release/night-06.webp", alt: "Lit by flash in the dark garden, he looks off to the side, a lightning bolt printed on his chest", ratio: "2/3" }
           ]
         },
-        get: { status: "Coming soon", note: "I WANT TO BELIEVE. Long T-Shirt (White). [Price, release date and where it will be available.]", text: "", href: "" }
+        get: { status: "Coming soon", note: "IWANTTOBELIEVE White Tee, \u00a59,500 JPY (tax incl.). [Release date and where it will be available.]", text: "", href: "" }
       },
       {
         id: "imagination",
@@ -223,13 +225,15 @@ window.IWTB = {
             { src: "", alt: "Shopfront", ratio: "3/2", caption: "Shopfront, closing", ph: "street", tone: ["#C9D1D6", "#596770", "#1A1F22"], w: 88, y: 12 }
           ],
           page: {
-            kv: { src: "", alt: "Street, key visual", ratio: "4/5", ph: "night", tone: ["#D6E4F0", "#3B5266", "#0B1015"] },
+            kv: { src: "images/bali/street-01.webp", alt: "Under strip lights in a concrete room at night, a boy in a white tee with a lightning bolt print looks up and away", ratio: "2/3", focus: "50% 60%" },
             statement: "Placeholder: on the street, nobody is still. Everyone is already becoming someone.",
-            text: ["Placeholder text for the Street chapter. The layout and transitions are the same as Rice Fields; this chapter is not in the first prototype scope."],
+            text: ["Placeholder text for the Street chapter. [Cait's words about the night shoot.]"],
             supporting: [
-              { src: "", alt: "Crossing", ratio: "3/4", caption: "Plate 01: Crossing, no signal", ph: "street", tone: ["#9FB0BB", "#4A5862", "#15191C"] },
-              { src: "", alt: "Portrait against a wall", ratio: "4/5", caption: "Plate 03: Wall, portrait", ph: "figure", tone: ["#B8C2C8", "#6C7A84", "#101417"] }
+              { src: "images/bali/street-02.webp", alt: "Head bowed under a tree at night, a candle on the ground beside him", ratio: "2/3", caption: "Plate 02: Head down" },
+              { src: "images/release/night-02.webp", alt: "From behind at night: the back of a white tee printed with a green swirling eye and the words Invasion and I Want To Believe", ratio: "3/2", caption: "Plate 03: Invasion" },
+              { src: "images/release/night-03.webp", alt: "In the kitchen, he pulls a pair of white sunglasses down over his eyes", ratio: "2/3", caption: "Plate 04: Sunglasses on" }
             ],
+            product: { label: "In this chapter", brand: "[Brand]", items: [{ name: "IWANTTO\u200bBELIEVE White Tee", note: "\u00a59,500 JPY (tax incl.). Worn in every picture in this chapter." }] },
             credits: [["Creative direction & photography", "[Name]"], ["Location", "Bali, Indonesia"]]
           }
         },
