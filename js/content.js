@@ -123,6 +123,7 @@ window.IWTB = {
           kicker: "Chapter 03",
           title: "Imagination",
           lines: [
+            "I can become whatever I wanna be.",
             "Experimental visual artwork",
             "Sketches, illustrations and graffiti-inspired elements",
             "Imaginary creatures, angels, devils and alternative versions of ourselves",
@@ -130,10 +131,8 @@ window.IWTB = {
           ],
           link: { text: "Open the chapter", href: "#/bali/imagination" },
           items: [
-            { src: "", alt: "[Imagination, artwork one]", ratio: "4/5", ph: "sketch", tone: ["#EFE9DD", "#D9CFBD", "#1A1714"], doodle: "angel" },
-            { src: "", alt: "[Imagination, artwork two]", ratio: "3/4", ph: "night", tone: ["#F0C7C0", "#6B2A2A", "#120A0A"], doodle: "devil" },
-            { src: "", alt: "[Imagination, artwork three]", ratio: "1/1", ph: "haze", tone: ["#2B2440", "#16122A", "#07060D"], doodle: "stars" },
-            { src: "", alt: "[Imagination, artwork four]", ratio: "2/3", ph: "figure", tone: ["#EFE9DD", "#C9BEA8", "#1A1714"], doodle: "angel" }
+            { src: "images/bali/imagination-01.webp", alt: "Neon drawings over a night portrait: a boy in a white tee under a blue light, a yellow-and-pink figure, a red plant, an eye inside a star and the word Believe scrawled across him", ratio: "3633/5015" },
+            { src: "images/bali/imagination-02.webp", alt: "From behind at night, the Invasion print on his back; orange and red brushstrokes behind him, white wings drawn around him, small horns, a gold cross over his eyes, and the words I wanna to believe", ratio: "2/3" }
           ]
         }
       }
@@ -259,12 +258,11 @@ window.IWTB = {
             { src: "", alt: "Alternative self", ratio: "9/16", caption: "Another version of me", ph: "figure", tone: ["#EFE9DD", "#C9BEA8", "#1A1714"], doodle: "angel", w: 52, y: 70 }
           ],
           page: {
-            kv: { src: "", alt: "Imagination, key visual", ratio: "4/5", ph: "sketch", tone: ["#EFE9DD", "#D9CFBD", "#1A1714"], doodle: "angel" },
-            statement: "Placeholder: things that do not exist in reality, but can exist here.",
+            kv: { src: "images/bali/imagination-01.webp", alt: "Neon drawings over a night portrait: a boy in a white tee under a blue light, a yellow-and-pink figure, a red plant, an eye inside a star and the word Believe scrawled across him", ratio: "3633/5015", focus: "50% 40%" },
+            statement: "I can become whatever I wanna be.",
             text: ["Placeholder text for the Imagination chapter: experimental artwork, sketches, illustration and graffiti-inspired marks drawn into the photographs."],
             supporting: [
-              { src: "", alt: "Devil in the street", ratio: "3/4", caption: "Plate 02: A small devil, waiting", ph: "night", tone: ["#F0C7C0", "#6B2A2A", "#120A0A"], doodle: "devil" },
-              { src: "", alt: "Stars", ratio: "1/1", caption: "Plate 03: Somewhere else", ph: "haze", tone: ["#2B2440", "#16122A", "#07060D"], doodle: "stars" }
+              { src: "images/bali/imagination-02.webp", alt: "From behind at night, the Invasion print on his back; orange and red brushstrokes behind him, white wings drawn around him, small horns, a gold cross over his eyes, and the words I wanna to believe", ratio: "2/3", caption: "Plate 02: Wings, horns, both" }
             ],
             credits: [["Creative direction & artwork", "[Name]"]]
           }

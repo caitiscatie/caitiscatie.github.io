@@ -64,6 +64,11 @@
       const im = d.focus && $("img", el);
       if (im) im.style.objectPosition = d.focus; // which part of the photo stays in view when it is cropped
     });
+    // Long titles (IMAGINATION) shrink so their longest word still fits the width.
+    $$(".c-title", root).forEach((el) => {
+      const n = Math.max(...el.textContent.split(/[\s\u200b]+/).map((w) => w.length));
+      if (n > 0) el.style.setProperty("--n", n);
+    });
     $$("[data-ratio-w]", root).forEach((el) => {
       if (RATIO.test(el.dataset.ratioW)) el.style.setProperty("--r", el.dataset.ratioW.replace("/", " / "));
     });
